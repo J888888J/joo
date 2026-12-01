@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Joo｜韓国語</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --or:#FE914E;      /* 찌양이 아바타 오렌지 */
+  --or-deep:#FF7A00; /* Joo 로고 오렌지 */
+  --ink:#1a1a1a;
+  --paper:#FFF8F1;
+  --line:2.5px solid var(--ink);
+  --pop:4px 4px 0 var(--ink);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:hidden}
+body{background:var(--paper);color:var(--ink);font-family:"Zen Maru Gothic",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:460px;margin:0 auto;padding:0 16px 48px}
+a{color:inherit;text-decoration:none}
+
+/* 머리 */
+.hero{background:var(--or);margin:0 -16px;padding:28px 16px 22px;border-bottom:var(--line);position:relative;text-align:center}
+.photo{width:148px;height:148px;border-radius:50%;border:var(--line);box-shadow:var(--pop);overflow:hidden;margin:0 auto;background:var(--or)}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.cat{position:absolute;width:86px;left:calc(50% + 46px);top:104px;transform:rotate(8deg);filter:drop-shadow(2px 2px 0 rgba(0,0,0,.15))}
+.logo{height:56px;margin:14px auto 2px;display:block}
+.bio{font-weight:700;font-size:14px;line-height:1.6}
+.sns{display:flex;justify-content:center;gap:10px;margin-top:14px;flex-wrap:wrap}
+.sns a{width:40px;height:40px;border-radius:50%;background:#fff;border:var(--line);display:grid;place-items:center;box-shadow:2px 2px 0 var(--ink)}
+.sns img{width:19px;height:19px}
+
+/* 검색 */
+.search{margin:22px 0 10px;position:relative}
+.search label{display:block;font-weight:900;font-size:15px;margin-bottom:8px}
+.search label small{font-weight:700;font-size:12px;color:#555;margin-left:6px}
+.search input{width:100%;font:inherit;font-size:18px;font-weight:700;padding:14px 16px 14px 46px;border:var(--line);border-radius:14px;background:#fff;box-shadow:var(--pop);outline:none}
+.search input:focus{background:#FFF3E8}
+.qbox{position:relative}
+.search svg{position:absolute;left:15px;top:50%;margin-top:-10px;width:20px;height:20px}
+.list{display:grid;gap:10px;margin-top:14px}
+.item{display:flex;gap:12px;align-items:center;background:#fff;border:var(--line);border-radius:14px;padding:10px;box-shadow:var(--pop)}
+.no{flex:none;width:48px;height:48px;border-radius:12px;background:var(--or-deep);color:#fff;border:var(--line);display:grid;place-items:center;font-weight:900;font-size:20px}
+.item>div:nth-child(2){min-width:0;flex:1}
+.item b{display:block;font-size:14px;line-height:1.4}
+.item span{font-size:12px;color:#666}
+.item .go{margin-left:auto;flex:none;font-size:12px;font-weight:900;background:var(--ink);color:#fff;border-radius:999px;padding:7px 11px}
+.more{display:block;text-align:center;font-weight:900;font-size:13px;margin-top:10px;text-decoration:underline}
+.empty{display:none;text-align:center;font-weight:700;font-size:13px;color:#666;padding:12px}
+
+/* 섹션 공통 */
+h2{font-size:18px;font-weight:900;margin:34px 0 12px;display:flex;align-items:center;gap:8px}
+h2 i{font-style:normal;background:var(--or);border:var(--line);border-radius:8px;padding:0 8px;font-size:13px}
+
+/* 살롱 */
+.salon{display:block;background:#fff;border:var(--line);border-radius:18px;overflow:hidden;box-shadow:6px 6px 0 var(--ink)}
+.salon img{width:100%;display:block;border-bottom:var(--line)}
+.salon .in{padding:14px 16px 16px}
+.salon .tag{display:inline-block;font-size:12px;font-weight:900;color:var(--or-deep)}
+.salon h3{font-size:20px;font-weight:900;margin:2px 0 6px}
+.salon p{font-size:13px;line-height:1.7;font-weight:700;color:#444}
+.btn{display:block;text-align:center;margin-top:12px;background:var(--or-deep);color:#fff;font-weight:900;font-size:16px;padding:14px;border:var(--line);border-radius:999px;box-shadow:3px 3px 0 var(--ink)}
+
+/* 책 */
+.books{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.book{display:flex;flex-direction:column;gap:6px}
+.cover{width:100%;aspect-ratio:3/4;object-fit:contain;background:#fff;border:var(--line);border-radius:8px;box-shadow:3px 3px 0 var(--ink);padding:4px}
+.book b{min-height:2.8em;font-size:11px;line-height:1.4;font-weight:700;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.book .rk{font-size:11px;font-weight:900;text-align:center;border:2px solid var(--ink);border-radius:999px;padding:4px 0;background:#fff}
+
+/* 출연 · 일 */
+.row{display:flex;align-items:center;gap:12px;background:#fff;border:var(--line);border-radius:14px;padding:12px 14px;box-shadow:var(--pop);margin-bottom:10px;font-weight:700;font-size:14px}
+.row .ic{flex:none;width:36px;height:36px;border-radius:10px;background:var(--paper);border:2px solid var(--ink);display:grid;place-items:center;font-size:18px}
+.row small{display:block;font-size:12px;color:#666;font-weight:700}
+.row .arr{margin-left:auto;font-weight:900}
+.biz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.biz a{text-align:center;background:var(--ink);color:#fff;font-weight:900;font-size:14px;padding:14px 8px;border-radius:14px;border:var(--line)}
+.biz a.w{background:#fff;color:var(--ink);box-shadow:var(--pop)}
+footer{text-align:center;margin-top:34px;font-size:12px;font-weight:700;color:#666}
+footer a{text-decoration:underline}
+.mock{position:fixed;top:8px;right:8px;background:var(--ink);color:#fff;font-size:11px;font-weight:700;padding:4px 8px;border-radius:6px;z-index:9}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="photo"><img src="img/joo_orange_600.jpg" alt="Joo"></div>
+    <img class="cat" src="img/cat.png" alt="">
+    <img class="logo" src="img/joo_logo.png" alt="Joo">
+    <p class="bio">韓国語講師歴12年｜SNS累計フォロワー30万人以上<br>韓国ソーシャルサロン muwi 主宰</p>
+    <nav class="sns" aria-label="SNS">
+      <a href="https://www.youtube.com/@enjoyjoojyu" aria-label="YouTube"><img src="https://cdn.jsdelivr.net/npm/simple-icons@13.0.0/icons/youtube.svg" alt=""></a>
+      <a href="https://www.instagram.com/enjoyjoojyu" aria-label="Instagram"><img src="https://cdn.jsdelivr.net/npm/simple-icons@13.0.0/icons/instagram.svg" alt=""></a>
+      <a href="https://www.tiktok.com/@enjoyjoojyu" aria-label="TikTok"><img src="https://cdn.jsdelivr.net/npm/simple-icons@13.0.0/icons/tiktok.svg" alt=""></a>
+      <a href="https://www.threads.com/@enjoyjoojyu" aria-label="Threads"><img src="https://cdn.jsdelivr.net/npm/simple-icons@13.0.0/icons/threads.svg" alt=""></a>
+      <a href="https://x.com/enjoyjoojyu" aria-label="X"><img src="https://cdn.jsdelivr.net/npm/simple-icons@13.0.0/icons/x.svg" alt=""></a>
+      <a href="https://open.spotify.com/show/1G7Lv7u9iGFYeGBNbhazAx" aria-label="Spotify"><img src="https://cdn.jsdelivr.net/npm/simple-icons@13.0.0/icons/spotify.svg" alt=""></a>
+      <a href="https://voicy.jp/channel/2053" aria-label="Voicy" style="font-weight:900;font-size:13px">V</a>
+    </nav>
+  </header>
+
+  <section class="search">
+    <label for="q">動画で紹介したもの<small>番号 or キーワード</small></label>
+    <div class="qbox"><input id="q" type="search" inputmode="search" placeholder="例）1　発音　ワークブック" autocomplete="off">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg></div>
+    <div class="list" id="list">
+      <a class="item" href="https://lp.muwi-life.com" target="_blank" rel="noopener" data-k="1 サロン 講座 ワークブック 見放題 文法 募集">
+        <div class="no">1</div>
+        <div><b>15万円分の講座を全部見放題に</b><span>サロン・文法講座・ワークブック</span></div>
+        <div class="go">開く</div>
+      </a>
+    </div>
+    <p class="empty" id="empty">見つかりませんでした。番号をもう一度確かめてね</p>
+  </section>
+
+  <h2><i>SALON</i>韓国ソーシャルサロン</h2>
+  <a class="salon" href="https://lp.muwi-life.com">
+    <img src="img/all-access-card.jpg" alt="講座もワークブックも見放題">
+    <div class="in">
+      <span class="tag">大人女性のための韓国語オンラインサロン</span>
+      <h3>muwi</h3>
+      <p>Joo式 韓国語文法講座（15万円相当）も、毎月増えるVlogワークブックも、ぜんぶ見放題。一緒に続ける仲間がいます。</p>
+      <span class="btn">サロンをのぞいてみる</span>
+    </div>
+  </a>
+
+  <h2><i>BOOK</i>著書</h2>
+  <div class="books">
+    <a class="book" href="https://hb.afl.rakuten.co.jp/hgc/132b959b.62dcb76a.132b959c.3a66a44f/?pc=https%3A%2F%2Fbooks.rakuten.co.jp%2Frb%2F18486826%2F&link_type=hybrid_url" target="_blank" rel="nofollow sponsored noopener"><img class="cover" src="https://hbb.afl.rakuten.co.jp/hgb/132b959b.62dcb76a.132b959c.3a66a44f/?pc=https%3A%2F%2Fthumbnail.image.rakuten.co.jp%2F%400_mall%2Fbook%2Fcabinet%2F8907%2F9784866398907.jpg%3F_ex%3D240x240&s=240x240&t=pict" alt="イラストでたのしい Joo式 ズボラ韓国語単語" loading="lazy"><b>イラストでたのしい Joo式 ズボラ韓国語単語</b><span class="rk">見る →</span></a>
+    <a class="book" href="https://hb.afl.rakuten.co.jp/hgc/132b959b.62dcb76a.132b959c.3a66a44f/?pc=https%3A%2F%2Fbooks.rakuten.co.jp%2Frb%2F16804943%2F&link_type=hybrid_url" target="_blank" rel="nofollow sponsored noopener"><img class="cover" src="https://hbb.afl.rakuten.co.jp/hgb/132b959b.62dcb76a.132b959c.3a66a44f/?pc=https%3A%2F%2Fthumbnail.image.rakuten.co.jp%2F%400_mall%2Fbook%2Fcabinet%2F1073%2F9784046051073_1_8.jpg%3F_ex%3D240x240&s=240x240&t=pict" alt="イラスト&amp;図解でかんたん! Joo式 韓国語レッスン" loading="lazy"><b>イラスト&amp;図解でかんたん! Joo式 韓国語レッスン</b><span class="rk">見る →</span></a>
+    <a class="book" href="https://hb.afl.rakuten.co.jp/hgc/132b959b.62dcb76a.132b959c.3a66a44f/?pc=https%3A%2F%2Fbooks.rakuten.co.jp%2Frb%2F17482571%2F&link_type=hybrid_url" target="_blank" rel="nofollow sponsored noopener"><img class="cover" src="https://hbb.afl.rakuten.co.jp/hgb/132b959b.62dcb76a.132b959c.3a66a44f/?pc=https%3A%2F%2Fthumbnail.image.rakuten.co.jp%2F%400_mall%2Fbook%2Fcabinet%2F3762%2F9784046063762_1_5.jpg%3F_ex%3D240x240&s=240x240&t=pict" alt="Joo式 韓国語ステップアップドリル" loading="lazy"><b>Joo式 韓国語ステップアップドリル</b><span class="rk">見る →</span></a>
+    <a class="book" href="https://hb.afl.rakuten.co.jp/hgc/132b959b.62dcb76a.132b959c.3a66a44f/?pc=https%3A%2F%2Fbooks.rakuten.co.jp%2Frb%2F17145454%2F&link_type=hybrid_url" target="_blank" rel="nofollow sponsored noopener"><img class="cover" src="https://hbb.afl.rakuten.co.jp/hgb/132b959b.62dcb76a.132b959c.3a66a44f/?pc=https%3A%2F%2Fthumbnail.image.rakuten.co.jp%2F%400_mall%2Fbook%2Fcabinet%2F2814%2F9784299012814_1_3.jpg%3F_ex%3D240x240&s=240x240&t=pict" alt="音声ガイド付き! Joo式イラストで楽しく覚える韓国語会話" loading="lazy"><b>音声ガイド付き! Joo式イラストで楽しく覚える韓国語会話</b><span class="rk">見る →</span></a>
+    <a class="book" href="https://hb.afl.rakuten.co.jp/hgc/132b959b.62dcb76a.132b959c.3a66a44f/?pc=https%3A%2F%2Fbooks.rakuten.co.jp%2Frb%2F17370399%2F&link_type=hybrid_url" target="_blank" rel="nofollow sponsored noopener"><img class="cover" src="https://hbb.afl.rakuten.co.jp/hgb/132b959b.62dcb76a.132b959c.3a66a44f/?pc=https%3A%2F%2Fthumbnail.image.rakuten.co.jp%2F%400_mall%2Fbook%2Fcabinet%2F3979%2F9784479393979.jpg%3F_ex%3D240x240&s=240x240&t=pict" alt="韓国語で推しを語りたい！" loading="lazy"><b>韓国語で推しを語りたい！</b><span class="rk">見る →</span></a>
+    <a class="book" href="https://hb.afl.rakuten.co.jp/hgc/132b959b.62dcb76a.132b959c.3a66a44f/?pc=https%3A%2F%2Fbooks.rakuten.co.jp%2Frb%2F17880462%2F&link_type=hybrid_url" target="_blank" rel="nofollow sponsored noopener"><img class="cover" src="https://hbb.afl.rakuten.co.jp/hgb/132b959b.62dcb76a.132b959c.3a66a44f/?pc=https%3A%2F%2Fthumbnail.image.rakuten.co.jp%2F%400_mall%2Fbook%2Fcabinet%2F8782%2F9784053058782_1_4.jpg%3F_ex%3D240x240&s=240x240&t=pict" alt="「聞き取れた!」が毎日増える Joo式1日5分韓国語レッスン" loading="lazy"><b>「聞き取れた!」が毎日増える Joo式1日5分韓国語レッスン</b><span class="rk">見る →</span></a>
+  </div>
+
+  <h2><i>MEDIA</i>メディア出演</h2>
+  <a class="row" href="https://radiko.jp/share/?sid=SBC&amp;t=20240412131247"><span class="ic">📻</span><span>SBCラジオ「MIXXXXX+」</span><span class="arr">→</span></a>
+
+  <h2><i>WORK</i>お仕事のご依頼</h2>
+  <div class="biz">
+    <a href="mailto:enjoyjoojyu@gmail.com">お問い合わせ</a>
+    <a class="w" href="https://muwi-life.com">MUWI Inc.<br><small style="font-size:11px">会社サイト</small></a>
+  </div>
+
+  <footer>
+    <a href="https://line.me/S/shop/sticker/author/4062083/">LINEスタンプ</a>　·　© Joo
+  </footer>
+</div>
+<script>
+const q=document.getElementById('q'),items=[...document.querySelectorAll('.item')],empty=document.getElementById('empty');
+q.addEventListener('input',()=>{
+  const v=q.value.trim().toLowerCase();let n=0;
+  items.forEach(el=>{
+    const no=el.querySelector('.no').textContent.trim();
+    const hit=!v||(/^\d+$/.test(v)?no===v:(el.dataset.k+' '+el.textContent).toLowerCase().includes(v));
+    el.style.display=hit?'':'none';if(hit)n++;
+  });
+  empty.style.display=n?'none':'block';
+});
+</script>
+</body>
+</html>
