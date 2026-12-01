@@ -94,7 +94,10 @@ h2 i{font-style:normal;background:var(--or);border:var(--line);border-radius:8px
 .biz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 .biz a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:64px;text-align:center;line-height:1.35;background:var(--ink);color:#fff;font-weight:900;font-size:14px;padding:14px 8px;border-radius:14px;border:var(--line)}
 .biz a.w{background:#fff;color:var(--ink);box-shadow:var(--pop)}
-.biz a:not(.w){box-shadow:4px 4px 0 var(--or-deep)}
+.biz a:not(.w){position:relative;isolation:isolate;background:transparent;border-color:transparent}
+.biz a:not(.w)::after,.biz a:not(.w)::before{content:"";position:absolute;inset:-2.5px;border:var(--line);border-radius:14px;transition:transform .12s ease}
+.biz a:not(.w)::after{background:var(--ink);z-index:-1}
+.biz a:not(.w)::before{background:#fff;z-index:-2;transform:translate(5px,5px)}
 .lang{position:absolute;top:12px;right:12px;display:flex;background:#fff;border:2px solid var(--ink);border-radius:999px;overflow:hidden;box-shadow:2px 2px 0 var(--ink)}
 .lang button{font:inherit;font-size:11px;font-weight:900;border:0;background:#fff;color:var(--ink);padding:5px 10px;cursor:pointer}
 .lang button[aria-pressed="true"]{background:var(--ink);color:#fff}
@@ -105,7 +108,8 @@ h2 i{font-style:normal;background:var(--or);border:var(--line);border-radius:8px
 .item:hover,.row:hover,.biz a.w:hover{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
 .salon:hover{transform:translate(4px,4px);box-shadow:2px 2px 0 var(--ink)}
 .salon:hover .btn,.btn:hover{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
-.biz a:not(.w):hover{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--or-deep)}
+.biz a:not(.w):hover{transform:translate(3px,3px)}
+.biz a:not(.w):hover::before{transform:translate(2px,2px)}
 .book:hover .cover{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
 .book:hover .rk{background:var(--or);transform:translate(1px,1px)}
 }
