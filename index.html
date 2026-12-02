@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Joo｜韓国語</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Cormorant+Garamond:ital,wght@1,600&display=swap" rel="stylesheet">
 <style>
 :root{
   --or:#FE914E;      /* 찌양이 아바타 오렌지 */
@@ -114,6 +114,22 @@ h2 i{font-style:normal;background:var(--or);border:var(--line);border-radius:8px
 .book:hover .rk{background:var(--or);transform:translate(1px,1px)}
 }
 .sns a:active,.item:active,.row:active,.biz a:active,.btn:active,.salon:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--ink)}
+.fab{position:fixed;left:50%;bottom:16px;width:min(428px,calc(100% - 32px));transform:translate(-50%,140%);z-index:15;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.fab.on{transform:translate(-50%,0)}
+.fab a{position:relative;isolation:isolate;display:flex;align-items:center;gap:12px;padding:10px 10px 10px 10px;color:#fff;border-radius:20px;transition:transform .12s ease}
+.fab a::after,.fab a::before{content:"";position:absolute;inset:0;border:var(--line);border-radius:20px;transition:transform .12s ease}
+.fab a::after{background:var(--ink);z-index:-1}
+.fab a::before{background:var(--or);z-index:-2;transform:translate(5px,5px)}
+.fab .mlogo{flex:none;width:48px;height:48px;border-radius:14px;border:2px solid #fff;background:#452259;color:#F4F0E9;display:grid;place-items:center;font:italic 600 17px/1 "Cormorant Garamond",Georgia,serif;letter-spacing:.3px;padding-bottom:3px}
+.fab .t{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;line-height:1.3}
+.fab .t small{font-size:11px;font-weight:700;color:#FFC59E;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fab .t b{font-size:16px;font-weight:900}
+.fab .go2{flex:none;width:42px;height:42px;border-radius:50%;background:var(--or-deep);border:2px solid #fff;display:grid;place-items:center}
+.fab .go2 .ar{width:18px;height:18px;margin:0}
+@media (hover:hover){.fab a:hover{transform:translate(3px,3px)}.fab a:hover::before{transform:translate(2px,2px)}}
+.fab a:active{transform:translate(5px,5px)}.fab a:active::before{transform:translate(0,0)}
+body{padding-bottom:100px}
+.toast{bottom:104px !important}
 .toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--ink);color:#fff;font-size:13px;font-weight:700;padding:10px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:20}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .mail{text-align:center;font-size:13px;font-weight:700;margin-top:14px;user-select:all}
@@ -139,7 +155,7 @@ footer a{text-decoration:underline}
 
   <section class="search">
     <label for="q" data-ko="영상에서 소개한 것<small>번호 또는 키워드</small>">動画で紹介したもの<small>番号 or キーワード</small></label>
-    <div class="qbox"><input id="q" type="search" inputmode="search" placeholder="例）1　発音　ワークブック" data-ph-ko="예) 1　발음　워크북" autocomplete="off">
+    <div class="qbox"><input id="q" type="search" inputmode="search" placeholder="キーワードを検索" data-ph-ko="키워드 검색" autocomplete="off">
     <svg viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg></div>
     <div class="list" id="list">
     </div>
@@ -194,8 +210,17 @@ footer a{text-decoration:underline}
     <a href="https://line.me/S/shop/sticker/author/4062083/" data-ko="LINE 스티커">LINEスタンプ</a>　·　© Joo
   </footer>
 </div>
+<div class="fab" id="fab"><a href="https://lp.muwi-life.com" target="_blank" rel="noopener">
+  <span class="mlogo" aria-label="muwi">muwi</span>
+  <span class="t"><small data-ko="한국어를 제로부터 시작할 수 있는 살롱">韓国語ゼロからはじめられるサロン</small><b data-ko="muwi 둘러보기">muwiをのぞいてみる</b></span>
+  <span class="go2"><svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+</a></div>
 <div class="toast" id="toast" data-ko="메일 주소를 복사했어요">メールアドレスをコピーしました</div>
 <script>
+(()=>{const f=document.getElementById('fab'),hero=document.querySelector('.hero'),sal=document.querySelector('.salon');
+let heroOut=false,salIn=false;const upd=()=>f.classList.toggle('on',heroOut&&!salIn);
+new IntersectionObserver(e=>{heroOut=!e[0].isIntersecting;upd()}).observe(hero);
+new IntersectionObserver(e=>{salIn=e[0].isIntersecting;upd()},{threshold:.3}).observe(sal);})();
 (()=>{const a=document.querySelector('a[href^="mailto:"]'),t=document.getElementById('toast');if(!a)return;
 const addr=a.getAttribute('href').slice(7);
 a.addEventListener('click',()=>{
