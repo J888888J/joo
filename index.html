@@ -177,7 +177,7 @@ footer a{text-decoration:underline}
   </div>
 
   <h2><i>SALON</i><span data-ko="한국 소셜 살롱">韓国ソーシャルサロン</span></h2>
-  <a class="salon" href="https://lp.muwi-life.com">
+  <a class="salon" href="https://muwi-life.com/go/joopage">
     <img src="img/all-access-card.jpg" alt="講座もワークブックも見放題">
     <div class="in">
       <h3>muwi</h3>
@@ -210,7 +210,7 @@ footer a{text-decoration:underline}
     <a href="https://line.me/S/shop/sticker/author/4062083/" data-ko="LINE 스티커">LINEスタンプ</a>　·　© Joo
   </footer>
 </div>
-<div class="fab" id="fab"><a href="https://lp.muwi-life.com" target="_blank" rel="noopener">
+<div class="fab" id="fab"><a href="https://muwi-life.com/go/joopage" target="_blank" rel="noopener">
   <span class="mlogo" aria-label="muwi">muwi</span>
   <span class="t"><small data-ko="한국어를 제로부터 시작할 수 있는 살롱">韓国語ゼロからはじめられるサロン</small><b data-ko="muwi 둘러보기">muwiをのぞいてみる</b></span>
   <span class="go2"><svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
@@ -256,5 +256,30 @@ q.addEventListener('input',()=>{
   empty.style.display=n?'none':'block';
 });
 </script>
+<script>
+/* 방문·클릭 집계: joo.goatcounter.com
+   어디서 왔는지 = 프로필 링크 끝의 ?ref=ig / yt / threads / x / tiktok
+   누른 것 = click-살롱카드 등, 검색한 말 = search-키워드 */
+(()=>{const gc=(path,title)=>{try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path,title:title||path,event:true})}catch(e){}};
+const name=a=>{const h=a.getAttribute('href')||'';
+  if(a.dataset.gc)return a.dataset.gc;
+  if(a.closest('#fab'))return 'click-salon-floating';
+  if(a.classList.contains('salon'))return 'click-salon-card';
+  if(a.classList.contains('book')){const m=decodeURIComponent(h).match(/rb\/(\d+)/);return 'click-book-'+(m?m[1]:'')}
+  const it=a.closest('.item');if(it){const no=it.querySelector('.no');return 'click-video-'+(no?no.textContent.trim():'')}
+  if(h.startsWith('mailto:'))return 'click-contact-mail';
+  if(/youtube\.com/.test(h))return 'click-youtube';
+  if(/instagram\.com/.test(h))return 'click-instagram';
+  if(/spotify\.com/.test(h))return 'click-spotify';
+  if(/radiko/.test(h))return 'click-radio';
+  if(/line\.me/.test(h))return 'click-line-sticker';
+  if(/muwi-life\.com\/?$/.test(h))return 'click-company';
+  return 'click-other';};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(a)gc(name(a),a.textContent.trim().slice(0,60))},true);
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>gc('lang-'+b.dataset.l)));
+const q=document.getElementById('q');let t,last='';
+q.addEventListener('input',()=>{clearTimeout(t);t=setTimeout(()=>{const v=q.value.trim();if(v&&v!==last){last=v;gc('search-'+v.slice(0,40))}},1500)});})();
+</script>
+<script data-goatcounter="https://joo.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
