@@ -114,6 +114,8 @@ h2 i{font-style:normal;background:var(--or);border:var(--line);border-radius:8px
 .book:hover .rk{background:var(--or);transform:translate(1px,1px)}
 }
 .sns a:active,.item:active,.row:active,.biz a:active,.btn:active,.salon:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--ink)}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--ink);color:#fff;font-size:13px;font-weight:700;padding:10px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:20}
+.toast.on{opacity:1;transform:translate(-50%,0)}
 .mail{text-align:center;font-size:13px;font-weight:700;margin-top:14px;user-select:all}
 footer{text-align:center;margin-top:34px;font-size:12px;font-weight:700;color:#666}
 footer a{text-decoration:underline}
@@ -193,7 +195,14 @@ footer a{text-decoration:underline}
     <a href="https://line.me/S/shop/sticker/author/4062083/" data-ko="LINE 스티커">LINEスタンプ</a>　·　© Joo
   </footer>
 </div>
+<div class="toast" id="toast" data-ko="메일 주소를 복사했어요">メールアドレスをコピーしました</div>
 <script>
+(()=>{const a=document.querySelector('a[href^="mailto:"]'),t=document.getElementById('toast');if(!a)return;
+const addr=a.getAttribute('href').slice(7);
+a.addEventListener('click',()=>{
+  const show=()=>{t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2200)};
+  try{navigator.clipboard.writeText(addr).then(show,show)}catch(e){show()}
+});})();
 (()=>{const b=document.querySelector('.books'),p=document.getElementById('bprev'),n=document.getElementById('bnext');
 const step=()=>b.querySelector('.book').getBoundingClientRect().width+14;
 const upd=()=>{p.disabled=b.scrollLeft<4;n.disabled=b.scrollLeft+b.clientWidth>=b.scrollWidth-4};
