@@ -22,14 +22,14 @@ body{background:var(--paper);color:var(--ink);font-family:"Zen Maru Gothic",syst
 a{color:inherit;text-decoration:none}
 
 /* 머리 */
-.hero{background:var(--or);margin:0 -16px;padding:28px 16px 22px;border-bottom:var(--line);position:relative;text-align:center}
-.photo{width:148px;height:148px;border-radius:50%;border:var(--line);box-shadow:var(--pop);overflow:hidden;margin:0 auto;background:var(--or)}
+.hero{background:var(--ink);margin:0 -16px;padding:28px 16px 22px;border-bottom:var(--line);position:relative;text-align:center}
+.photo{width:148px;height:148px;border-radius:50%;overflow:hidden;margin:0 auto;background:var(--or)}
 .photo img{width:100%;height:100%;object-fit:cover;display:block}
 .cat{position:absolute;width:86px;left:calc(50% + 46px);top:104px;transform:rotate(8deg);filter:drop-shadow(2px 2px 0 rgba(0,0,0,.15))}
-.logo{height:46px;margin:16px auto 6px;display:block}
-.bio{font-weight:700;font-size:14px;line-height:1.6}
+.logo{height:46px;margin:16px auto 16px;display:block;filter:drop-shadow(4px 4px 0 var(--or-deep))}
+.bio{font-weight:700;font-size:14px;line-height:1.6;color:#fff}
 .sns{display:flex;justify-content:center;gap:10px;margin-top:14px;flex-wrap:wrap}
-.sns a{width:40px;height:40px;border-radius:50%;background:#fff;border:var(--line);display:grid;place-items:center;box-shadow:2px 2px 0 var(--ink)}
+.sns a{width:40px;height:40px;border-radius:50%;background:#fff;border:2.5px solid #fff;display:grid;place-items:center;box-shadow:3px 3px 0 #fff}
 .sns img{width:19px;height:19px}
 
 /* 검색 */
@@ -99,7 +99,7 @@ h2 i{font-style:normal;background:var(--or);border:var(--line);border-radius:8px
 .biz a:not(.w)::after,.biz a:not(.w)::before{content:"";position:absolute;inset:-2.5px;border:var(--line);border-radius:14px;transition:transform .12s ease}
 .biz a:not(.w)::after{background:var(--ink);z-index:-1}
 .biz a:not(.w)::before{background:#fff;z-index:-2;transform:translate(5px,5px)}
-.lang{position:absolute;top:12px;right:12px;display:flex;background:#fff;border:2px solid var(--ink);border-radius:999px;overflow:hidden;box-shadow:2px 2px 0 var(--ink)}
+.lang{position:absolute;top:12px;right:12px;display:flex;background:#fff;border:2px solid #fff;border-radius:999px;overflow:hidden}
 .lang button{font:inherit;font-size:11px;font-weight:900;border:0;background:#fff;color:var(--ink);padding:5px 10px;cursor:pointer}
 .lang button[aria-pressed="true"]{background:var(--ink);color:#fff}
 /* 누르는 느낌 */
@@ -137,6 +137,7 @@ body{padding-bottom:100px}
 footer{text-align:center;margin-top:34px;font-size:12px;font-weight:700;color:#666}
 footer a{text-decoration:underline}
 .mock{position:fixed;top:8px;right:8px;background:var(--ink);color:#fff;font-size:11px;font-weight:700;padding:4px 8px;border-radius:6px;z-index:9}
+/* 첫 화면은 검정 바탕（2026-12-11 선생님 A안→1안）: 얼굴 동그라미는 테두리·그림자 없이, 로고에 주황 그림자, 로고와 글 사이 띄움 */
 </style>
 </head>
 <body>
