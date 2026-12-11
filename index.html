@@ -119,14 +119,25 @@ h2 i{font-style:normal;background:var(--or);border:var(--line);border-radius:8px
 .fab.on{transform:translate(-50%,0)}
 .fab a{position:relative;isolation:isolate;display:flex;align-items:center;gap:12px;padding:10px 10px 10px 10px;color:#fff;border-radius:20px;transition:transform .12s ease}
 .fab a::after,.fab a::before{content:"";position:absolute;inset:0;border:var(--line);border-radius:20px;transition:transform .12s ease}
-.fab a::after{background:var(--ink);z-index:-1}
-.fab a::before{background:var(--or);z-index:-2;transform:translate(5px,5px)}
+.fab a::after{background:var(--or-deep);z-index:-1}
+.fab a::before{background:var(--ink);z-index:-2;transform:translate(5px,5px)}
 .fab .mlogo{flex:none;width:48px;height:48px;border-radius:14px;border:2px solid #fff;background:#452259;color:#F4F0E9;display:grid;place-items:center;font:italic 600 17px/1 "Cormorant Garamond",Georgia,serif;letter-spacing:.3px;padding-bottom:3px}
 .fab .t{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;line-height:1.3}
-.fab .t small{font-size:11px;font-weight:700;color:#FFC59E;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fab .t small{font-size:11px;font-weight:700;color:#FFF3E0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fab .t b{font-size:16px;font-weight:900}
-.fab .go2{flex:none;width:42px;height:42px;border-radius:50%;background:var(--or-deep);border:2px solid #fff;display:grid;place-items:center}
-.fab .go2 .ar{width:18px;height:18px;margin:0}
+.fab .go2{flex:none;width:42px;height:42px;border-radius:50%;background:var(--ink);border:2px solid #fff;display:grid;place-items:center}
+.fab .go2 .ar{width:18px;height:18px;margin:0;animation:nudge 1.6s ease-in-out infinite}
+/* 살롱 버튼은 눈에 띄게（2026-12-11 선생님「검은색이면 안되겟다・따라다니지도 않고 강조하는 애니메이션도 없음」）:
+   주황 바탕, 처음부터 아래에 계속 붙어 있고, 몇 초마다 한 번 통 튀고 빛이 지나간다 */
+.fab.on{animation:hop 5s ease-in-out 1.2s infinite}
+@keyframes hop{0%,84%,100%{transform:translate(-50%,0)}88%{transform:translate(-50%,-8px)}92%{transform:translate(-50%,0)}95%{transform:translate(-50%,-3px)}}
+.fab a{overflow:visible}
+.fab .shine{position:absolute;inset:0;border-radius:20px;overflow:hidden;pointer-events:none;z-index:0}
+.fab .shine::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-18deg);animation:shine 5s ease-in-out 1.2s infinite}
+@keyframes shine{0%,62%{left:-60%}84%,100%{left:120%}}
+@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(3px)}}
+.wrap{padding-bottom:96px}
+@media (prefers-reduced-motion:reduce){.fab.on,.fab .shine::after,.fab .go2 .ar{animation:none}}
 @media (hover:hover){.fab a:hover{transform:translate(3px,3px)}.fab a:hover::before{transform:translate(2px,2px)}}
 .fab a:active{transform:translate(5px,5px)}.fab a:active::before{transform:translate(0,0)}
 body{padding-bottom:100px}
@@ -211,24 +222,21 @@ footer a{text-decoration:underline}
   <h2><i>BUSINESS</i><span data-ko="업무 문의">お仕事のご依頼</span></h2>
   <div class="biz">
     <a href="mailto:biz_japan@doohocorp.com"><span data-ko="문의하기">お問い合わせ</span><small style="font-size:10.5px;font-weight:700;opacity:.85;margin-top:3px">biz_japan@doohocorp.com</small></a>
-    <a class="w" href="https://muwi-life.com"><span data-ko="주식회사 MUWI">株式会社MUWI</span><br><small style="font-size:11px" data-ko="회사 사이트">会社サイト</small></a>
+    <a class="w" href="https://muwi-life.com"><span data-ko="주식회사 MUWI">株式会社MUWI</span><small style="font-size:10.5px;font-weight:700;opacity:.85;margin-top:3px" data-ko="회사 사이트">会社サイト</small></a>
   </div>
 
   <footer>
     <a href="https://line.me/S/shop/sticker/author/4062083/" data-ko="LINE 스티커">LINEスタンプ</a>　·　© Joo
   </footer>
 </div>
-<div class="fab" id="fab"><a href="https://muwi-life.com/go/joopage" target="_blank" rel="noopener">
+<div class="fab on" id="fab"><a href="https://muwi-life.com/go/joopage" target="_blank" rel="noopener"><span class="shine" aria-hidden="true"></span>
   <span class="mlogo" aria-label="muwi">muwi</span>
   <span class="t"><small data-ko="한국어를 제로부터 시작할 수 있는 살롱">韓国語ゼロからはじめられるサロン</small><b data-ko="muwi 둘러보기">muwiをのぞいてみる</b></span>
   <span class="go2"><svg class="ar" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4l4 4-4 4" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
 </a></div>
 <div class="toast" id="toast" data-ko="메일 주소를 복사했어요">メールアドレスをコピーしました</div>
 <script>
-(()=>{const f=document.getElementById('fab'),hero=document.querySelector('.hero'),sal=document.querySelector('.salon');
-let heroOut=false,salIn=false;const upd=()=>f.classList.toggle('on',heroOut&&!salIn);
-new IntersectionObserver(e=>{heroOut=!e[0].isIntersecting;upd()}).observe(hero);
-new IntersectionObserver(e=>{salIn=e[0].isIntersecting;upd()},{threshold:.3}).observe(sal);})();
+/* 살롱 버튼은 처음부터 끝까지 아래에 붙어 있다（2026-12-11）。前は 첫 화면을 지나야 나오고 살롱 카드가 보이면 숨었다 */
 (()=>{const a=document.querySelector('a[href^="mailto:"]'),t=document.getElementById('toast');if(!a)return;
 const addr=a.getAttribute('href').slice(7);
 a.addEventListener('click',()=>{
